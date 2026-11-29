@@ -1,6 +1,12 @@
 {
-  "count": 5,
+  "count": 6,
   "skills": [
+    {
+      "name": "api-design",
+      "description": "Use when <the situation that should trigger this skill>",
+      "lines": 10,
+      "path": "skills/api-design/SKILL.md"
+    },
     {
       "name": "code-review",
       "description": "Use when reviewing a diff, pull request, or your own finished changes before declaring work complete",
