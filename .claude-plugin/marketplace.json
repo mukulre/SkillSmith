@@ -1,0 +1,11 @@
+{
+  "name": "skillsmith-marketplace",
+  "owner": { "name": "MUKUL RAJ" },
+  "plugins": [
+    {
+      "name": "skillsmith",
+      "source": "./",
+      "description": "Skills and tooling for reliable AI-assisted development."
+    }
+  ]
+}

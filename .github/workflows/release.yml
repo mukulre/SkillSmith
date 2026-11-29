@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check tag matches package version
+        run: |
+          test "v$(jq -r .version package.json)" = "$GITHUB_REF_NAME" \
+            || { echo "Tag $GITHUB_REF_NAME does not match package.json version"; exit 1; }
+
+      - name: Validate and test
+        run: npm run check
+
+      - name: Package skills
+        run: tar -czf "skillsmith-${GITHUB_REF_NAME}.tar.gz" skills .claude-plugin LICENSE README.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "skillsmith-${GITHUB_REF_NAME}.tar.gz" \
+            --title "$GITHUB_REF_NAME" --generate-notes

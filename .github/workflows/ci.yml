@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Validate skills
+        run: node bin/skillsmith.js validate skills
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Smoke test the CLI
+        run: |
+          node bin/skillsmith.js --version
+          node bin/skillsmith.js list skills
+          node bin/skillsmith.js install --dir "$RUNNER_TEMP/skills-out"
+          test -f "$RUNNER_TEMP/skills-out/systematic-debugging/SKILL.md"
+
+      - name: Build docs index
+        run: node bin/skillsmith.js build-index skills --out "$RUNNER_TEMP/skills.json"
+
+  manifests:
+    name: Plugin manifests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JSON is valid and versions agree
+        run: |
+          jq empty .claude-plugin/plugin.json .claude-plugin/marketplace.json package.json
+          pkg=$(jq -r .version package.json)
+          plug=$(jq -r .version .claude-plugin/plugin.json)
+          test "$pkg" = "$plug" || { echo "package.json ($pkg) and plugin.json ($plug) versions differ"; exit 1; }

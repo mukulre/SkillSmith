@@ -1,0 +1,29 @@
+name: Skill request
+description: Suggest a skill that should exist
+labels: [new-skill, good first issue]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed name
+      placeholder: api-design
+    validations:
+      required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: When should an agent use it?
+      description: Describe the situation, starting with "Use when".
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What should the agent do?
+      description: A rough outline of the process is enough.
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to write this skill myself

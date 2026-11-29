@@ -1,0 +1,10 @@
+{
+  "name": "SkillSmith",
+  "description": "Skills and tooling for reliable AI-assisted development: debugging, code review, test-first, release notes.",
+  "version": "0.1.0",
+  "author": { "name": "MUKUL RAJ" },
+  "homepage": "https://mukulre.github.io/SkillSmith/",
+  "repository": "https://github.com/mukulre/SkillSmith",
+  "license": "MIT",
+  "keywords": ["skills", "debugging", "code-review", "tdd", "release-notes"]
+}

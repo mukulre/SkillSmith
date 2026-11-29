@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillSmith: agent skills you can search, install and trust</title>
+  <meta name="description" content="A searchable directory of agent skills, plus a CLI to build, validate and install them.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔨</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">SkillSmith</a>
+    <nav>
+      <a id="repo-link" href="https://github.com/mukulre/SkillSmith">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Skills your agent actually follows.</h1>
+      <p class="lede">Reusable, validated workflows for AI coding agents. Search them, install one, or write your own.</p>
+      <label class="search" for="q">
+        <span class="visually-hidden">Search skills</span>
+        <input id="q" type="search" placeholder="Search skills: debugging, review, tests" autocomplete="off" autofocus>
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <p id="status" class="status" role="status" aria-live="polite">Loading skills…</p>
+    </section>
+
+    <section aria-label="Skills">
+      <ul id="list" class="ledger"></ul>
+    </section>
+
+    <section class="install">
+      <h2>Install everything</h2>
+      <p>Requires Node 18 or newer. Skills are copied into <code>~/.claude/skills</code>.</p>
+      <pre><code id="cmd-all">npx github:mukulre/SkillSmith install</code></pre>
+      <button id="copy-all" type="button">Copy command</button>
+      <p>Using Claude Code plugins instead?</p>
+      <pre><code id="cmd-plugin">/plugin marketplace add mukulre/SkillSmith
+/plugin install SkillSmith@SkillSmith-marketplace</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>MIT licensed. <a id="contrib-link" href="https://github.com/mukulre/SkillSmith/blob/main/CONTRIBUTING.md">Add a skill</a> by opening a pull request.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

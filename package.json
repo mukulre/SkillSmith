@@ -1,0 +1,21 @@
+{
+  "name": "skillsmith",
+  "version": "0.1.0",
+  "description": "Build, validate, and share agent skills. A skills library plus a zero-dependency CLI.",
+  "type": "module",
+  "bin": { "skillsmith": "bin/skillsmith.js" },
+  "files": ["bin", "src", "skills", ".claude-plugin"],
+  "scripts": {
+    "test": "node --test",
+    "validate": "node bin/skillsmith.js validate skills",
+    "build:index": "node bin/skillsmith.js build-index skills --out docs/skills.json",
+    "check": "npm run validate && npm test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["claude-code", "agent-skills", "ai-agents", "developer-tools", "cli", "skills"],
+  "repository": { "type": "git", "url": "git+https://github.com/mukulre/SkillSmith.git" },
+  "bugs": { "url": "https://github.com/mukulre/SkillSmith/issues" },
+  "homepage": "https://mukulre.github.io/SkillSmith/",
+  "author": "Mukul Raj",
+  "license": "MIT"
+}

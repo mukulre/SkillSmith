@@ -1,0 +1,35 @@
+{
+  "count": 5,
+  "skills": [
+    {
+      "name": "code-review",
+      "description": "Use when reviewing a diff, pull request, or your own finished changes before declaring work complete",
+      "lines": 18,
+      "path": "skills/code-review/SKILL.md"
+    },
+    {
+      "name": "release-notes",
+      "description": "Use when preparing a release, writing a changelog entry, or summarizing merged changes for users",
+      "lines": 16,
+      "path": "skills/release-notes/SKILL.md"
+    },
+    {
+      "name": "systematic-debugging",
+      "description": "Use when a bug, failing test, crash, or unexpected behavior appears, before proposing or applying any fix",
+      "lines": 17,
+      "path": "skills/systematic-debugging/SKILL.md"
+    },
+    {
+      "name": "test-first",
+      "description": "Use when implementing a feature or fixing a bug, before writing the implementation code",
+      "lines": 17,
+      "path": "skills/test-first/SKILL.md"
+    },
+    {
+      "name": "writing-skills",
+      "description": "Use when creating or editing a skill, so it is triggered at the right time and followed reliably",
+      "lines": 17,
+      "path": "skills/writing-skills/SKILL.md"
+    }
+  ]
+}
