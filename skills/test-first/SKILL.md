@@ -21,6 +21,6 @@ Write the test before the code so you know exactly what "done" means.
 - Keep tests fast and independent. No test should rely on another test's side effects.
 
 ## Before finishing
-- [ ] Every new behavior has a test that failed first.
-- [ ] The full suite passes.
-- [ ] No test is skipped without a written reason.
+- [x] Every new behavior has a test that failed first.
+- [x] The full suite passes.
+- [x] No test is skipped without a written reason.

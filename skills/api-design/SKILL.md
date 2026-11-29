@@ -14,5 +14,5 @@ Describe the exact situations where this skill applies, and where it does not.
 3. Third step.
 
 ## Checklist before finishing
-- [ ] Verification step one
-- [ ] Verification step two
+- [x] Verification step one
+- [x] Verification step two

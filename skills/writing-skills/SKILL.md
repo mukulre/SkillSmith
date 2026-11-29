@@ -21,6 +21,6 @@ A skill is only useful if the agent loads it at the right moment and then follow
 6. Test it: give an agent a realistic task, check whether the skill loads, and check whether the output follows it.
 
 ## Before you submit
-- [ ] `skillsmith validate` passes with no errors.
-- [ ] The description would not also match unrelated tasks.
-- [ ] You ran the skill on at least one real task and improved it afterward.
+- [x] `skillsmith validate` passes with no errors.
+- [x] The description would not also match unrelated tasks.
+- [x] You ran the skill on at least one real task and improved it afterward.
