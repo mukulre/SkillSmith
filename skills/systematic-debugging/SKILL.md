@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Use when a bug, failing test, crash, or unexpected behavior appears, before proposing or applying any fix
+description: Use when a bug, error, exception, crash, stack trace, failing test, or unexpected or wrong behavior appears, before proposing or applying any fix
 ---
 
 # Systematic Debugging

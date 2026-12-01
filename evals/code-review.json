@@ -1,0 +1,12 @@
+{
+  "should_trigger": [
+    "Review this pull request for me",
+    "Can you look over my diff before I merge?",
+    "Check my finished changes and tell me if they are ready"
+  ],
+  "should_not_trigger": [
+    "My test is failing with an unexpected crash",
+    "Summarize what changed for the release notes",
+    "Implement the new login feature"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "should_trigger": [
+    "Write the release notes for version 1.4",
+    "Prepare a changelog entry for what we merged this week",
+    "Summarize the merged changes for our users before the release"
+  ],
+  "should_not_trigger": [
+    "My test is failing with an error",
+    "Review this diff",
+    "Write a new skill file"
+  ]
+}

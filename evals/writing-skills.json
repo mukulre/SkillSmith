@@ -1,0 +1,12 @@
+{
+  "should_trigger": [
+    "Help me create a new skill for my agent",
+    "Edit this skill so it triggers at the right time",
+    "My skill is never loaded, how do I improve it?"
+  ],
+  "should_not_trigger": [
+    "Write release notes for the next version",
+    "Debug this failing test",
+    "Review my code changes"
+  ]
+}

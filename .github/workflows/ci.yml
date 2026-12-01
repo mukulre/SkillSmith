@@ -31,6 +31,9 @@ jobs:
       - name: Validate skills
         run: node bin/skillsmith.js validate skills
 
+      - name: Check skill description files
+        run: node bin/skillsmith.js test skills
+
       - name: Run unit tests
         run: npm test
 

@@ -1,0 +1,13 @@
+{
+  "should_trigger": [
+    "My unit test is failing and I have no idea why",
+    "The app crashes on startup with a stack trace",
+    "This function returns the wrong value sometimes, can you find the bug?",
+    "Why is this throwing an unexpected error?"
+  ],
+  "should_not_trigger": [
+    "Write the changelog for version 2.0",
+    "Review my pull request before I merge it",
+    "Help me write a new skill for my team"
+  ]
+}

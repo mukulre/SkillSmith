@@ -7,6 +7,7 @@ import { validateSkills } from '../src/validate.js';
 import { newSkill } from '../src/scaffold.js';
 import { installSkills, TARGETS } from '../src/install.js';
 import { buildIndex, collectSkills } from '../src/index-builder.js';
+import { evaluateSkills, MIN_SCORE } from '../src/evaluate.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
@@ -20,10 +21,15 @@ ${bold('skillsmith')} v${pkg.version}  Build, validate, and share agent skills
 
 ${bold('Usage')}
   skillsmith validate [dir]            Check every skill in dir (default: ./skills)
+  skillsmith test [dir] [options]      Check descriptions and example prompts (heuristic)
   skillsmith new <name> [--dir d]      Create a new skill from a template
   skillsmith list [dir]                List skills and their descriptions
   skillsmith install [options]         Copy skills into your agent's skills folder
   skillsmith build-index [dir] -o f    Write a JSON index (used by the docs site)
+
+${bold('Test options')}
+      --evals <dir>     Folder of <skill>.json prompt files (default: ./evals)
+      --strict          Treat warnings as failures
 
 ${bold('Install options')}
   -t, --target <name>   claude (default) | claude-project
@@ -55,6 +61,8 @@ try {
       dir: { type: 'string', short: 'd' },
       only: { type: 'string' },
       force: { type: 'boolean', short: 'f' },
+      evals: { type: 'string' },
+      strict: { type: 'boolean' },
     },
   }));
 } catch (e) {
@@ -87,6 +95,25 @@ try {
         `\n${results.length} skill(s) checked: ${errorCount} error(s), ${warningCount} warning(s)`
       );
       process.exit(errorCount ? 1 : 0);
+      break;
+    }
+
+    case 'test': {
+      const dir = path.resolve(arg ?? defaultSkillsDir());
+      const { results, failed, warningCount, total } = evaluateSkills(dir, path.resolve(values.evals ?? 'evals'));
+      for (const r of results) {
+        const bad = r.cases.some((c) => !c.pass);
+        console.log(`${bad ? red('✘') : green('✔')} ${bold(r.name)}`);
+        for (const c of r.cases) {
+          const label = c.kind === 'trigger' ? 'should trigger ' : c.kind === 'ignore' ? 'should ignore  ' : '';
+          const text = c.prompt ? `"${c.prompt}"` : '';
+          console.log(`    ${c.pass ? green('pass') : red('fail')}  ${label}${text} ${dim(c.detail)}`);
+        }
+        r.warnings.forEach((w) => console.log(`    ${yellow('warn')}  ${w}`));
+      }
+      console.log(`\n${total} prompt case(s): ${total - failed} passed, ${failed} failed, ${warningCount} warning(s)`);
+      console.log(dim(`Heuristic word-matching (threshold ${MIN_SCORE}). It does not run an agent, so treat it as a smoke test.`));
+      process.exit(failed || (values.strict && warningCount) ? 1 : 0);
       break;
     }
 

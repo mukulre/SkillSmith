@@ -1,0 +1,12 @@
+{
+  "should_trigger": [
+    "Implement a new feature for exporting reports",
+    "Fix this bug, but write the implementation code carefully",
+    "I am about to build a feature, how should I start?"
+  ],
+  "should_not_trigger": [
+    "Write release notes for the new version",
+    "Review the pull request",
+    "Create a skill for our deployment process"
+  ]
+}
