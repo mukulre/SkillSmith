@@ -1,6 +1,6 @@
 ---
 name: test-first
-description: Use when implementing a feature or fixing a bug, before writing the implementation code
+description: Use when implementing, building, or adding a feature or fixing a bug, before writing the implementation code
 ---
 
 # Test First
